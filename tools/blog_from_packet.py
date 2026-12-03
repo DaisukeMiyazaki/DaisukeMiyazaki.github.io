@@ -2,6 +2,7 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -10,6 +11,10 @@ ROOT = Path(__file__).resolve().parent.parent
 STAGING = ROOT / "staging"
 NOTES = ROOT / "_notes"
 PACKET_VERSION = 1
+DISPLAY_EDGE = 1200
+FULL_EDGE = 2560
+JPEG_QUALITY = 80
+SHRINKABLE = {".jpg", ".jpeg", ".png"}
 
 def die(message):
     """stop without writing anything"""
@@ -19,6 +24,34 @@ def die(message):
 def enc(name):
     """Encode spaces only, matching how existing posts reference assets"""
     return name.replace(" ", "%20")
+
+def image_size(path):
+    """(width, height) in pixels, read with sips"""
+    out = subprocess.run(
+        ["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(path)],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    w, h = (int(v) for v in re.findall(r"pixel(?:Width|Height): (\d+)", out))
+    return w, h
+
+def resize(src, dst, edge):
+    """write src to dst, shrunk so its longer edge is at most edge. Returns True if shrunk"""
+    if src.suffix.lower() not in SHRINKABLE or max(image_size(src)) <= edge:
+        shutil.copy2(src, dst)
+        return False
+    cmd = ["sips", "-Z", str(edge)]
+    if src.suffix.lower() in (".jpg", ".jpeg"):
+        cmd += ["-s", "formatOptions", str(JPEG_QUALITY)]
+    subprocess.run(cmd + [str(src), "--out", str(dst)], check=True, capture_output=True)
+    return True
+
+def place_image(src, img_dir):
+    """display copy in img_dir, plus a larger one in img_dir/full when the display copy was shrunk"""
+    shrunk = resize(src, img_dir / src.name, DISPLAY_EDGE)
+    if shrunk:
+        (img_dir / "full").mkdir(exist_ok=True)
+        resize(src, img_dir / "full" / src.name, FULL_EDGE)
+    return shrunk
 
 def yaml_str(value):
     """Quote a value for a YAML front matter scalar"""
@@ -52,6 +85,8 @@ def load_packet(slug, lang):
     for a in meta["attachments"]:
         if not (d / "attachments" / a["file"]).exists():
             die(f"添付が見つかりません: {a['file']}")
+    if meta["attachments"] and shutil.which("sips") is None:
+        die("sips が見つかりません（画像の縮小に macOS の sips を使います）")
     if (NOTES / lang / f"{slug}.md").exists():
         die("同じslugの記事がすでにあります: _notes/{lang}/{slug}.md")
 
@@ -116,11 +151,12 @@ def build_note(meta, date, body, slug, lang):
 
 def publish(packet_dir, meta, slug, lang, date, note):
     """write the note, move the images, and retire the packet"""
+    shrunk = 0
     if meta["attachments"]:
         img_dir = ROOT / "assets" / "images" / slug
         img_dir.mkdir(parents=True, exist_ok=True)
         for a in meta["attachments"]:
-            shutil.copy2(packet_dir / "attachments" / a["file"], img_dir / a["file"])
+            shrunk += place_image(packet_dir / "attachments" / a["file"], img_dir)
 
     out = NOTES / lang / f"{slug}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -138,7 +174,7 @@ def publish(packet_dir, meta, slug, lang, date, note):
     (done_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.move(str(packet_dir/ "note.md"), str(done_dir / "note.md"))
     shutil.rmtree(packet_dir)
-    return out
+    return out, shrunk
 
 def main():
     parser = argparse.ArgumentParser(description="packetを_notesに転写する")
@@ -164,10 +200,10 @@ def main():
         print(note)
         return
 
-    out = publish(packet_dir, meta, args.slug, args.lang, date, note)
+    out, shrunk = publish(packet_dir, meta, args.slug, args.lang, date, note)
     print(f"✓  {out.relative_to(ROOT)}  →  /{args.lang}/notes/{args.slug}/")
     if meta["attachments"]:
-        print(f"  画像 {len(meta['attachments'])} 枚 → assets/images/{args.slug}/")
+        print(f"  画像 {len(meta['attachments'])} 枚 → assets/images/{args.slug}/（縮小 {shrunk} 枚, 長辺 {DISPLAY_EDGE}px）")
     if resolved:
         print(f"  リンク解決 {len(resolved)} 件")
     if dropped:
