@@ -1,0 +1,32 @@
+# 読みやすさの検査。上限は tools/pyproject.toml にあり、手元で（tools/ で）同じコマンドを実行すれば同じ結果になる。
+# - 認知的複雑度（https://complexipy.com/about/）: uvx complexipy .
+# - 引数の数と関数の長さ: uvx ruff check .
+name: complexity
+
+on:
+  pull_request:
+    paths:
+      - "tools/**"
+      - ".github/workflows/complexity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - ".github/workflows/complexity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  readability:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: 認知的複雑度が上限を超える関数がないか調べる
+        run: uvx complexipy@8.3.0 . --failed
+      - name: 引数の数と関数の長さが上限を超える関数がないか調べる
+        run: uvx ruff@0.17.4 check .
