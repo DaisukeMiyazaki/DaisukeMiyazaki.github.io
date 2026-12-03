@@ -38,5 +38,4 @@ node_modules
 .bundle/
 
 # Secrets
-tools/.env
 staging/
