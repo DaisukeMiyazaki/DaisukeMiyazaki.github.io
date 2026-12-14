@@ -11,7 +11,7 @@ topics: [obsidian, pkm]
 ![](/assets/images/extended-graph-edit-count/Pasted%20image%2020261214185418.png)
 
 もっとも編集し更新されたノートをグラフビューで等価に扱うことなく、編集されたノートに重みをつけて表示したかった。
-今はmainブランチを自分で取り込まないと`color node`が使えない。
+今はmainブランチを自分で取り込まないと`Use for node color`が使えない。
 
 ```
 git clone https://github.com/ElsaTam/obsidian-extended-graph
