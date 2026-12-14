@@ -4,7 +4,7 @@
   <link href="https://mdaisuke.net/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://mdaisuke.net/" rel="alternate" type="text/html" />
   <id>https://mdaisuke.net/atom.xml</id>
-  <updated>2026-12-14T11:18:51+00:00</updated>
+  <updated>2026-12-14T11:20:42+00:00</updated>
   <author><name>Daisuke Miyazaki</name></author>
   
   
@@ -17,7 +17,7 @@
     <content type="html" xml:base="https://mdaisuke.net/jp/notes/extended-graph-edit-count/">&lt;p&gt;&lt;img src=&quot;/assets/images/extended-graph-edit-count/Pasted%20image%2020261214185418.png&quot; alt=&quot;&quot; /&gt;&lt;/p&gt;
 
 &lt;p&gt;もっとも編集し更新されたノートをグラフビューで等価に扱うことなく、編集されたノートに重みをつけて表示したかった。
-今はmainブランチを自分で取り込まないと&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;color node&lt;/code&gt;が使えない。&lt;/p&gt;
+今はmainブランチを自分で取り込まないと&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Use for node color&lt;/code&gt;が使えない。&lt;/p&gt;
 
 &lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;git clone https://github.com/ElsaTam/obsidian-extended-graph
 cd obsidian-extended-graph
