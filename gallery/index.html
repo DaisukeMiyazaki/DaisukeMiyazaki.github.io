@@ -482,6 +482,10 @@
       class="text-gray-900 underline underline-offset-4 hover:opacity-70 dark:text-white"
       >nature</a
     >, <a
+      href="/jp/topics/obsidian/"
+      class="text-gray-900 underline underline-offset-4 hover:opacity-70 dark:text-white"
+      >obsidian</a
+    >, <a
       href="/jp/topics/photographs/"
       class="text-gray-900 underline underline-offset-4 hover:opacity-70 dark:text-white"
       >photographs</a
@@ -522,6 +526,60 @@
       <!-- post と note を日付順の1本の流れで表示 -->
       <div class="flex flex-col" id="gallery-grid">
            <!-- 書き物1件（post / note 共通）。長いものは折りたたみ、詳細ページへ誘導する。include.entry に document を渡す -->
+<article
+  class="gallery-item border-b border-gray-200 py-4 dark:border-gray-800"
+  data-date="2026-12-14T00:00:00+00:00"
+>
+  <p class="text-xs text-gray-500 dark:text-gray-400">
+    <time datetime="2026-12-14T00:00:00+00:00"
+      >Dec 14, 2026</time
+    >
+    
+    <a
+      href="/jp/topics/obsidian/"
+      class="ml-2 font-medium text-blue-400 no-underline hover:underline dark:text-blue-500"
+      >#obsidian</a
+    >
+    
+    <a
+      href="/jp/topics/pkm/"
+      class="ml-2 font-medium text-blue-400 no-underline hover:underline dark:text-blue-500"
+      >#pkm</a
+    >
+    
+  </p>
+  <h2 class="mb-2 mt-1 text-base font-bold">
+    <a
+      href="/jp/notes/extended-graph-edit-count/"
+      class="text-gray-900 no-underline hover:text-blue-600 dark:text-gray-50 dark:hover:text-blue-400"
+    >
+      extended graphとedit countでグラフの重みを視覚化する
+    </a>
+  </h2>
+  
+  <div class="prose prose-sm w-full max-w-none break-words dark:prose-invert">
+    <p><img loading="lazy" decoding="async" src="/assets/images/extended-graph-edit-count/Pasted%20image%2020261214185418.png" alt="" /></p>
+
+<p>もっとも編集し更新されたノートをグラフビューで等価に扱うことなく、編集されたノートに重みをつけて表示したかった。
+今はmainブランチを自分で取り込まないと<code class="language-plaintext highlighter-rouge">color node</code>が使えない。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/ElsaTam/obsidian-extended-graph
+cd obsidian-extended-graph
+npm install
+npm run build
+cp main.js styles.css manifest.json "$VAULT/.obsidian/plugins/extended-graph/"
+</code></pre></div></div>
+  </div>
+  
+  <a
+    href="/jp/notes/extended-graph-edit-count/"
+    class="mt-2 inline-block text-sm text-blue-500 no-underline hover:underline dark:text-blue-400"
+  >
+    続きを読む →
+  </a>
+  
+</article>
+<!-- 書き物1件（post / note 共通）。長いものは折りたたみ、詳細ページへ誘導する。include.entry に document を渡す -->
 <article
   class="gallery-item border-b border-gray-200 py-4 dark:border-gray-800"
   data-date="2026-12-02T00:00:00+00:00"

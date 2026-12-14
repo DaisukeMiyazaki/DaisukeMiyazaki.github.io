@@ -4,9 +4,33 @@
   <link href="https://mdaisuke.net/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://mdaisuke.net/" rel="alternate" type="text/html" />
   <id>https://mdaisuke.net/atom.xml</id>
-  <updated>2026-12-03T13:39:07+00:00</updated>
+  <updated>2026-12-14T11:18:51+00:00</updated>
   <author><name>Daisuke Miyazaki</name></author>
   
+  
+  <entry xml:lang="jp">
+    <title type="html">extended graphとedit countでグラフの重みを視覚化する</title>
+    <link href="https://mdaisuke.net/jp/notes/extended-graph-edit-count/" rel="alternate" type="text/html" />
+    <id>https://mdaisuke.net/jp/notes/extended-graph-edit-count</id>
+    <published>2026-12-14T00:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <content type="html" xml:base="https://mdaisuke.net/jp/notes/extended-graph-edit-count/">&lt;p&gt;&lt;img src=&quot;/assets/images/extended-graph-edit-count/Pasted%20image%2020261214185418.png&quot; alt=&quot;&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;もっとも編集し更新されたノートをグラフビューで等価に扱うことなく、編集されたノートに重みをつけて表示したかった。
+今はmainブランチを自分で取り込まないと&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;color node&lt;/code&gt;が使えない。&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;git clone https://github.com/ElsaTam/obsidian-extended-graph
+cd obsidian-extended-graph
+npm install
+npm run build
+cp main.js styles.css manifest.json &quot;$VAULT/.obsidian/plugins/extended-graph/&quot;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;https://mdaisuke.net/jp/2026/03/20/obsidian-edit-count/&lt;/p&gt;
+
+&lt;p&gt;薄い黄色から赤になるにつれて重みがグラデーションで表示されるようになった。もしかしたらグラフの背景で+αで何か表現できるかもしれない。&lt;/p&gt;
+</content>
+  </entry>
   
   <entry xml:lang="jp">
     <title type="html">シャッターチャンス</title>
@@ -327,75 +351,6 @@ Before you place something new, first let go of the old. Wanting to do the same 
 &lt;p&gt;The reason you can keep adding things, keep adding notes, is that you believe you’ll be able to pull them out later when you need them. Only when there’s a system that lets you forget with peace of mind can you truly stockpile in your own room.&lt;/p&gt;
 
 &lt;p&gt;If everything is neatly tidied, reaching the notes you treasure will be quicker. I hope Katazuke helps you face notes that matter more to you.&lt;/p&gt;
-</content>
-  </entry>
-  
-  <entry xml:lang="jp">
-    <title type="html">大事でも気づいたら埃をかぶっていたノートを片付けるObsidianプラグインを作った</title>
-    <link href="https://mdaisuke.net/jp/2026/07/13/obsidian-katazuke/" rel="alternate" type="text/html" />
-    <id>https://mdaisuke.net/jp/2026/07/13/obsidian-katazuke</id>
-    <published>2026-07-13T00:00:00+00:00</published>
-    <updated>2026-07-13T00:00:00+00:00</updated>
-    <content type="html" xml:base="https://mdaisuke.net/jp/2026/07/13/obsidian-katazuke/">&lt;p&gt;大事だと思っていたけれど気づいたら埃をかぶっていたノートを見つけて片付ける。そんな手助けをできるObsidianプラグインを作りました。&lt;a href=&quot;https://community.obsidian.md/plugins/katazuke&quot;&gt;公式のコミュニティプラグイン&lt;/a&gt;として公開しています。&lt;/p&gt;
-
-&lt;h3 id=&quot;グラフビューでは見つけにくい&quot;&gt;グラフビューでは見つけにくい&lt;/h3&gt;
-
-&lt;p&gt;保存庫が大きくなるとノートもバックリンクも増えます。
-リンクが多重に繋がっているとき、グラフビューではノートは何にでも繋がる寄せ集めに見えてしまう。こうなると情報は多いけれど、多いがゆえに目的のノートにすぐたどり着けなくなります。&lt;/p&gt;
-
-&lt;p&gt;線が多いノードは目立ちます。でもそれが意図した目次なのか無自覚な寄せ集めなのかは見た目で区別できません。&lt;/p&gt;
-
-&lt;p&gt;また前にまとめたノートのつながりは時間が経つにつれて妥当でなくなることもあります。それが今も妥当かはグラフビューに表示されません。&lt;/p&gt;
-
-&lt;h3 id=&quot;足す前に手放す&quot;&gt;足す前に、手放す&lt;/h3&gt;
-
-&lt;p&gt;ノートを育てるときはつい足す方向ばかり考えます。
-関連を張ってリンクを増やして思考を深めていく作業です。&lt;/p&gt;
-
-&lt;p&gt;でもその前に意識したい作業があります。
-つながりを足す前にまず要らないつながりを減らす。
-絡まりすぎたノートを捨てる引き算の発想です。&lt;/p&gt;
-
-&lt;p&gt;これでやっていることは部屋の片付けに似ています。
-新しい物を置く前にまず古い物を手放す。ノートでも同じことをしたいと思ったことがきっかけでした。プラグインの名前もここからとりました。&lt;/p&gt;
-
-&lt;p&gt;以前&lt;a href=&quot;/jp/2026/03/20/obsidian-edit-count/&quot;&gt;よく編集するノートを大きく表示するプラグイン&lt;/a&gt;を作りました。これは「よく手を入れるノート」を見せるものです。これはいわば部屋の中でお気に入りの持ち物に似ていると思います。よく手に取るから、埃がかぶっていることもないでしょう。&lt;/p&gt;
-
-&lt;p&gt;今回は自分が大事だと思っていたけれど、結局埃をかぶってしまったもの。そんな感覚に似ているのかもしれません。&lt;/p&gt;
-
-&lt;h3 id=&quot;古くて結合しすぎたノートを一コマンドで出す&quot;&gt;古くて結合しすぎたノートを一コマンドで出す&lt;/h3&gt;
-
-&lt;p&gt;片付けで大事なのは、たとえばここ1ヶ月で使っているかどうか？という観点です。
-これを参考に、古いノートと結合しすぎたノートに重みを置くようにしました。&lt;/p&gt;
-
-&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;採点 = ノートのつながりの数 × (1 + 放置日数 / 1ヶ月)
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;意図的なノートは除外します。大事で埃をかぶってもいいノートもあるでしょう。それに意図的であればいいんです。&lt;/p&gt;
-
-&lt;p&gt;画像や動画などの添付ファイルへのリンクは数えません。見たいのはノート同士の結合だからです。&lt;/p&gt;
-
-&lt;h3 id=&quot;少しだけ片付けるか腰を入れて片付けるか&quot;&gt;少しだけ片付けるか、腰を入れて片付けるか&lt;/h3&gt;
-
-&lt;p&gt;片付けは祭りであると、近藤麻理恵さんの書籍で習いました。
-一つであれば儀式に、腰をすえるのであれば使い方も祭りに近く2つ用意しました。
-すぐに始められるように、Obsidian標準のコマンドパレットを叩くだけで1コマンドでできます。&lt;/p&gt;
-
-&lt;p&gt;一件のノートと向き合う。首位の1件だけを出します。日課や隙間時間向けです。&lt;/p&gt;
-
-&lt;p&gt;あるいは数件と向き合うか。上位の数件を出します。近藤麻理恵さんの流儀の片付けはどちらかというとこちらです。&lt;/p&gt;
-
-&lt;p&gt;全体を機械的に並べ替えて眺めるのではありません。上位から1件ずつ自分の手で向き合います。&lt;/p&gt;
-
-&lt;h3 id=&quot;片付けたあとは&quot;&gt;片付けたあとは&lt;/h3&gt;
-
-&lt;p&gt;片付いた部屋にいることは気持ちがいいものです。好きなものに囲まれていますし、何がどこにあるのかすぐに取り出せる。&lt;/p&gt;
-
-&lt;p&gt;ノートと向き合うことは性質上いろんなアイデアを複数に閉じ込める作業ともいえますが、その分必要なときにうまく忘れることが大切です。&lt;/p&gt;
-
-&lt;p&gt;ものを、ノートを増やし続けられるのはあとで必要なときに引き出せると信じられるからです。安心して忘れられる仕組みがあって初めて自分の部屋に貯め込めます。&lt;/p&gt;
-
-&lt;p&gt;綺麗に片付いていれば、大切にしているノートに辿り着くことも早いでしょう。Katazukeを通して、あなたがもっと大切なノートと向き合えるようになったら嬉しいです。&lt;/p&gt;
 </content>
   </entry>
   
