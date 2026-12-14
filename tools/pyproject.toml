@@ -1,0 +1,10 @@
+# 読みやすさの上限。.github/workflows/complexity.yml が使う
+[tool.complexipy]
+max-complexity-allowed = 5
+
+[tool.ruff.lint]
+select = ["PLR0913", "PLR0915"]
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-statements = 5

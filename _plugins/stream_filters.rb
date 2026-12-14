@@ -8,7 +8,7 @@ module StreamFilters
   def stream_preview(entry)
     return "<p>#{entry['excerpt'].to_s.gsub(/<[^>]*>/, '').strip}</p>" if gallery?(entry)
 
-    lazy_images(first_blocks(strip_scripts(entry["content"]), PREVIEW_BLOCKS))
+    lazy_images(zoomable_images(first_blocks(strip_scripts(entry["content"]), PREVIEW_BLOCKS)))
   end
 
   # 詳細ページに続きがあるか
@@ -23,6 +23,17 @@ module StreamFilters
   # loading 属性のない img を遅延読み込みにする
   def lazy_images(html)
     html.to_s.gsub(/<img\b(?![^>]*\bloading=)/i, '<img loading="lazy" decoding="async"')
+  end
+
+  # 本文画像に拡大版 (assets/images/<slug>/full/<name>) があればリンクで包む
+  def zoomable_images(html)
+    source = @context.registers[:site].source
+    html.to_s.gsub(%r{<img\b[^>]*\bsrc="(/assets/images/[^/"]+)/([^/"]+)"[^>]*>}) do
+      img = Regexp.last_match(0)
+      full = "#{Regexp.last_match(1)}/full/#{Regexp.last_match(2)}"
+      # 転写ツールの enc() は空白しかエンコードしないので、戻すのも空白だけ
+      File.exist?(File.join(source, full.gsub("%20", " "))) ? %(<a href="#{full}">#{img}</a>) : img
+    end
   end
 
   # 先頭から n 個のトップレベル要素だけを残す
