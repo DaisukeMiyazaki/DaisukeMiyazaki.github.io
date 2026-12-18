@@ -4,7 +4,7 @@
   <link href="https://mdaisuke.net/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://mdaisuke.net/" rel="alternate" type="text/html" />
   <id>https://mdaisuke.net/atom.xml</id>
-  <updated>2026-12-18T23:35:42+00:00</updated>
+  <updated>2026-12-18T23:50:54+00:00</updated>
   <author><name>Daisuke Miyazaki</name></author>
   
   
@@ -14,7 +14,7 @@
     <id>https://mdaisuke.net/jp/notes/icalendar-weather-forcast-merge</id>
     <published>2026-12-19T00:00:00+00:00</published>
     <updated>2026-12-19T00:00:00+00:00</updated>
-    <content type="html" xml:base="https://mdaisuke.net/jp/notes/icalendar-weather-forcast-merge/">&lt;p&gt;自分のタスク管理をする前、いつも天気予報みるのは繰り返しおきる。外に出かけたくてもせっかく雨なら予定を変えるしかない。
+    <content type="html" xml:base="https://mdaisuke.net/jp/notes/icalendar-weather-forcast-merge/">&lt;p&gt;自分のタスク管理をする前、いつも天気予報みるのは繰り返しおきる。外に出かけたくても雨なら予定を変えるしかない。
 当日は&lt;a href=&quot;https://mdaisuke.net/jp/notes/my-task-management-v1/&quot;&gt;朝になってTODOを眺めながら実際に空いているカレンダーに予定をいれてその日の過ごし方を設定する。テキストだけでは伝わらないこともある。今日じゃないと思ったらまた他の日にずらす。&lt;/a&gt;ここでicalelndarみているから、天気予報の確認もマージできたら良い。&lt;/p&gt;
 
 &lt;p&gt;それを叶える&lt;a href=&quot;https://weather.masuipeo.com/&quot;&gt;ありがたいツール&lt;/a&gt;があった。先人に感謝。&lt;/p&gt;
