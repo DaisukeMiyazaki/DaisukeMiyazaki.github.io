@@ -4,9 +4,22 @@
   <link href="https://mdaisuke.net/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://mdaisuke.net/" rel="alternate" type="text/html" />
   <id>https://mdaisuke.net/atom.xml</id>
-  <updated>2026-12-14T11:20:42+00:00</updated>
+  <updated>2026-12-18T23:35:42+00:00</updated>
   <author><name>Daisuke Miyazaki</name></author>
   
+  
+  <entry xml:lang="jp">
+    <title type="html">カレンダーの確認(iCalendar)と天気予報の確認を一緒に行う</title>
+    <link href="https://mdaisuke.net/jp/notes/icalendar-weather-forcast-merge/" rel="alternate" type="text/html" />
+    <id>https://mdaisuke.net/jp/notes/icalendar-weather-forcast-merge</id>
+    <published>2026-12-19T00:00:00+00:00</published>
+    <updated>2026-12-19T00:00:00+00:00</updated>
+    <content type="html" xml:base="https://mdaisuke.net/jp/notes/icalendar-weather-forcast-merge/">&lt;p&gt;自分のタスク管理をする前、いつも天気予報みるのは繰り返しおきる。外に出かけたくてもせっかく雨なら予定を変えるしかない。
+当日は&lt;a href=&quot;https://mdaisuke.net/jp/notes/my-task-management-v1/&quot;&gt;朝になってTODOを眺めながら実際に空いているカレンダーに予定をいれてその日の過ごし方を設定する。テキストだけでは伝わらないこともある。今日じゃないと思ったらまた他の日にずらす。&lt;/a&gt;ここでicalelndarみているから、天気予報の確認もマージできたら良い。&lt;/p&gt;
+
+&lt;p&gt;それを叶える&lt;a href=&quot;https://weather.masuipeo.com/&quot;&gt;ありがたいツール&lt;/a&gt;があった。先人に感謝。&lt;/p&gt;
+</content>
+  </entry>
   
   <entry xml:lang="jp">
     <title type="html">extended graphとedit countでグラフの重みを視覚化する</title>
@@ -286,71 +299,6 @@ As technology becomes more and more integral to everything we do, it can sometim
 &lt;/blockquote&gt;
 
 &lt;p&gt;職業がソフトウェア開発であるからこそ1日にスクリーンを見ている時間は平均して10時間を超える。1日10時間もテクノロジーに触れている、と言ったら普通の人であれば誰もが「技術のしもべ」になっているというであろう。自分がしもべと思ってなくても、この塩梅や匙加減を覚えるには試行錯誤しないといけない&lt;/p&gt;
-</content>
-  </entry>
-  
-  <entry xml:lang="en">
-    <title type="html">I Built an Obsidian Plugin to Tidy Up Notes That Once Mattered but Gathered Dust</title>
-    <link href="https://mdaisuke.net/en/2026/07/13/obsidian-katazuke/" rel="alternate" type="text/html" />
-    <id>https://mdaisuke.net/en/2026/07/13/obsidian-katazuke</id>
-    <published>2026-07-13T00:00:00+00:00</published>
-    <updated>2026-07-13T00:00:00+00:00</updated>
-    <content type="html" xml:base="https://mdaisuke.net/en/2026/07/13/obsidian-katazuke/">&lt;p&gt;I built an Obsidian plugin that finds and helps you tidy up the notes you once thought were important but that have quietly gathered dust. It’s out now as an &lt;a href=&quot;https://community.obsidian.md/plugins/katazuke&quot;&gt;official community plugin&lt;/a&gt;.&lt;/p&gt;
-
-&lt;h3 id=&quot;hard-to-spot-in-the-graph-view&quot;&gt;Hard to spot in the graph view&lt;/h3&gt;
-
-&lt;p&gt;As a vault grows, so do its notes and backlinks.
-When links pile up and cross-connect, the graph view turns a note into a catch-all that seems connected to everything. There’s plenty of information, but that abundance is exactly what keeps you from reaching the note you actually want.&lt;/p&gt;
-
-&lt;p&gt;A node with many lines stands out. But you can’t tell from its look whether it’s an index you meant to build or an unconscious pile-up.&lt;/p&gt;
-
-&lt;p&gt;And connections you organized a while ago can stop being appropriate as time passes. Whether they still hold today is not something the graph view shows you.&lt;/p&gt;
-
-&lt;h3 id=&quot;let-go-before-you-add&quot;&gt;Let go before you add&lt;/h3&gt;
-
-&lt;p&gt;When you grow a note, you naturally think only in terms of adding — drawing relations, adding links, deepening your thinking.&lt;/p&gt;
-
-&lt;p&gt;But there’s a step worth being aware of before that.
-Before adding connections, first reduce the ones you don’t need.
-It’s the subtractive mindset of discarding a note that has become too tangled.&lt;/p&gt;
-
-&lt;p&gt;What this does resembles tidying a room.
-Before you place something new, first let go of the old. Wanting to do the same with notes is what set this off — and it’s where the plugin’s name comes from. (&lt;em&gt;Katazuke&lt;/em&gt; means “tidying up” in Japanese.)&lt;/p&gt;
-
-&lt;p&gt;Earlier I built &lt;a href=&quot;/en/2026/03/20/obsidian-edit-count/&quot;&gt;a plugin that enlarges the notes I edit most&lt;/a&gt;. That one surfaces the notes I keep my hands on — like the favorite belongings in a room. Because you reach for them often, they never gather dust.&lt;/p&gt;
-
-&lt;p&gt;This time it’s about the things I thought were important but that ended up gathering dust anyway. Maybe it’s a similar feeling.&lt;/p&gt;
-
-&lt;h3 id=&quot;surfacing-old-over-connected-notes-in-one-command&quot;&gt;Surfacing old, over-connected notes in one command&lt;/h3&gt;
-
-&lt;p&gt;What matters in tidying is a question like: have I used this in the last month? Using that as a guide, I gave more weight to old notes and over-connected notes.&lt;/p&gt;
-
-&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;score = number of a note&apos;s links × (1 + days untouched / 1 month)
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;Intentional notes are excluded. Some notes are important and allowed to gather dust — and as long as it’s intentional, that’s fine.&lt;/p&gt;
-
-&lt;p&gt;Links to attachments like images and videos aren’t counted. What I want to see is the connections between notes.&lt;/p&gt;
-
-&lt;h3 id=&quot;a-quick-tidy-or-a-proper-one&quot;&gt;A quick tidy, or a proper one&lt;/h3&gt;
-
-&lt;p&gt;Tidying is a special event, almost a festival — something I learned from Marie Kondo’s book. So I prepared two modes: one as a small ritual, and one for when you settle in, closer to that festival in how it’s used. And so you can start right away, each is a single command straight from Obsidian’s command palette.&lt;/p&gt;
-
-&lt;p&gt;Face one note. It surfaces just the single top note. Good for a daily habit or a spare moment.&lt;/p&gt;
-
-&lt;p&gt;Or face a handful. It surfaces the top few. Marie Kondo’s style of tidying leans more this way.&lt;/p&gt;
-
-&lt;p&gt;It’s not about mechanically reordering everything and gazing at the result. You face them one at a time, by your own hand, starting from the top.&lt;/p&gt;
-
-&lt;h3 id=&quot;after-tidying-up&quot;&gt;After tidying up&lt;/h3&gt;
-
-&lt;p&gt;Being in a tidied room feels good. You’re surrounded by what you love, and whatever you need, you can pull it out right away, wherever it is.&lt;/p&gt;
-
-&lt;p&gt;Facing your notes is, by nature, also the work of locking many ideas away across many places — which makes it all the more important to forget well when the time comes.&lt;/p&gt;
-
-&lt;p&gt;The reason you can keep adding things, keep adding notes, is that you believe you’ll be able to pull them out later when you need them. Only when there’s a system that lets you forget with peace of mind can you truly stockpile in your own room.&lt;/p&gt;
-
-&lt;p&gt;If everything is neatly tidied, reaching the notes you treasure will be quicker. I hope Katazuke helps you face notes that matter more to you.&lt;/p&gt;
 </content>
   </entry>
   
